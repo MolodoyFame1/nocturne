@@ -1,0 +1,45 @@
+name: Release
+
+# Релиз выпускается, когда в репозиторий приходит тег вида v1.0.3.
+# Версия в package.json должна совпадать с тегом, а в CHANGELOG.md должен быть раздел «## 1.0.3 — дата».
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+      - name: Версия тега совпадает с package.json
+        shell: bash
+        run: |
+          pkg=$(node -p "require('./package.json').version")
+          tag="${GITHUB_REF_NAME#v}"
+          if [ "$pkg" != "$tag" ]; then echo "Тег $tag не совпадает с версией $pkg в package.json"; exit 1; fi
+
+      - name: Описание релиза из CHANGELOG.md
+        shell: bash
+        run: node scripts/changelog-section.js "$GITHUB_REF_NAME" > release-notes.md
+
+      - name: Сборка установщика
+        run: npx electron-builder --win nsis --x64 --publish never
+
+      - name: Публикация релиза
+        uses: softprops/action-gh-release@v2
+        with:
+          body_path: release-notes.md
+          files: |
+            dist/Nocturne-Setup-*.exe
+            dist/Nocturne-Setup-*.exe.blockmap
+            dist/latest.yml

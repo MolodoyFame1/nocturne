@@ -1,0 +1,18 @@
+node_modules/
+dist/
+*.log
+.env
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Секреты и ключи: никогда не коммитить
+token.dat
+*.dat
+.env
+.env.*
+*.pfx
+*.p12
+*.pem
+*.key

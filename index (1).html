@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nocturne</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="refine.css">
+<script>
+window.ymtCmd = function (c) { fetch('/api/win?cmd=' + encodeURIComponent(c)).catch(function () {}); };
+window.ymtRpc = function (s) { fetch('/api/rpc', { method: 'POST', body: s }).catch(function () {}); };
+</script>
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="nlogo" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="nbg" cx="30%" cy="22%" r="95%"><stop offset="0" stop-color="#3a2552"/><stop offset=".55" stop-color="#140f1f"/><stop offset="1" stop-color="#07060b"/></radialGradient>
+<linearGradient id="nmn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#ffd1e6"/><stop offset="1" stop-color="#ff7eb3"/></linearGradient>
+<linearGradient id="nbr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9a4ff"/></linearGradient>
+<mask id="ncr"><rect width="512" height="512" fill="#fff"/><circle cx="318" cy="222" r="128" fill="#000"/></mask>
+<filter id="ngl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+</defs>
+<rect width="512" height="512" rx="116" fill="url(#nbg)"/>
+<rect x="3" y="3" width="506" height="506" rx="113" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="3"/>
+<circle cx="236" cy="262" r="150" fill="#ff7eb3" opacity=".35" mask="url(#ncr)" filter="url(#ngl)"/>
+<circle cx="236" cy="262" r="150" fill="url(#nmn)" mask="url(#ncr)"/>
+<g fill="url(#nbr)"><rect x="318" y="270" width="26" height="86" rx="13"/><rect x="358" y="226" width="26" height="130" rx="13"/><rect x="398" y="252" width="26" height="104" rx="13"/></g>
+
+</symbol></svg>
+<nav id="nav" aria-hidden="true"><a href="#home">Главная</a><a href="#radio">Радио</a><a href="#catalog">Каталог</a><a href="#coll">Коллекция</a><a href="#search">Поиск</a><a href="#settings">Настройки</a></nav>
+<div id="updbar" hidden><span id="upd-txt"></span><div class="upd-pr"><i id="upd-fill"></i></div><button class="btn" id="upd-go" type="button" hidden>Перезапустить и обновить</button></div>
+<main id="app">
+  <section id="v-home" class="view">
+    <div id="m-home">
+      <div class="greet" id="greet">Главная</div>
+      <div class="hero2" id="hero2"><div class="hbg" id="hbg"></div><div class="hfloat" id="hfloat"></div>
+        <div class="hc"><small>СЕЙЧАС В ЭФИРЕ</small><h1>Моя волна</h1><p>Подстраивается под каждый трек, который ты слушаешь</p>
+          <div class="hbtns"><button class="hplay" id="hplay" type="button" aria-label="Включить Мою волну"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button><button class="btn g" id="roulbtn" type="button" title="Случайная категория">Удиви меня</button></div></div></div>
+      <div class="quick" id="quick">
+        <button class="qk" data-q="likes" type="button"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.6-9.2C.9 8 2.9 4.7 6.2 4.7c2 0 3.2 1 3.8 2 .6-1 1.8-2 3.8-2 3.3 0 5.3 3.3 3.8 6.6-2.1 4.6-9.6 9.2-9.6 9.2z"/></svg><b>Любимое</b><span>Твои лайки</span></button>
+        <button class="qk" data-q="chart" type="button"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><b>Чарт</b><span>Топ-100 сейчас</span></button>
+        <button class="qk" data-q="new" type="button"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 5.6 6.1.5-4.6 4 1.4 6-5.3-3.2L6.7 19l1.4-6-4.6-4 6.1-.5z"/></svg><b>Новинки</b><span>Свежие релизы</span></button>
+        <button class="qk" data-q="radio" type="button"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg><b>Радио</b><span>Станции и настроения</span></button>
+      </div>
+      <div class="card" id="loginCard" hidden><h3>Нужен вход</h3><p class="muted">Чтобы здесь появились лайки, подборки и «Моя волна», войди в аккаунт Яндекса.</p><button class="btn" type="button" onclick="location.hash='#settings'">Войти</button></div>
+      <div class="hgrid">
+        <div class="wcol"><h3 class="sec">Категории</h3><div class="wheel" id="wheel"><div id="wh-in"></div></div></div>
+        <div class="hside">
+          <div id="s-q" hidden><h3 class="sec" id="qt">Играет сейчас</h3><div class="list" id="l-cat"></div></div>
+          <div id="s-hr" hidden><h3 class="sec">Недавно слушали</h3><div class="grid shelf" id="g-hr"></div></div>
+          <div id="s-foryou"><h3 class="sec">Для тебя</h3><div class="grid shelf" id="g-home"></div></div>
+          <div id="s-hn" hidden><h3 class="sec">Новые релизы</h3><div class="grid shelf" id="g-hn"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="pane" id="d-home" hidden><div class="bar"><button class="btn g back" data-back="home">← Назад</button><h3 id="dt-home"></h3></div><div class="list" id="l-home"></div></div></section>
+  <section id="v-artist" class="view"><button class="btn g back" id="artist-back" type="button">← Назад</button><div id="artist-body"></div></section>
+  <section id="v-radio" class="view">
+    <div id="m-radio">
+      <div class="rhead"><div><h1>Радио</h1><p>Волны под настроение, занятие, жанр и эпоху</p></div>
+        <div class="fld"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="rq" type="search" placeholder="Найти станцию" autocomplete="off"></div></div>
+      <div class="rwave" id="oa-wave" role="button" tabindex="0"><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="rw-t"><small>ГЛАВНАЯ СТАНЦИЯ</small><h2>Моя волна</h2><p>Бесконечный поток музыки под твой вкус</p></div>
+        <div class="hplay" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></div></div>
+      <div class="pills" id="rpills"></div>
+      <div id="rsec"></div>
+    </div>
+    <div class="pane" id="d-radio" hidden><div class="bar"><button class="btn g back" data-back="radio">← Назад</button><h3 id="dt-radio"></h3></div><div class="list" id="l-radio"></div></div></section>
+  <section id="v-catalog" class="view"><h2>Каталог</h2>
+    <div class="tabs" data-grp="cat"><button class="tab on" data-ct="chart">Чарт</button><button class="tab" data-ct="new">Новинки</button><button class="tab" data-ct="genres">Жанры</button><button class="tab" data-ct="moods">Настроение</button><button class="tab" data-ct="activity">Занятия</button><button class="tab" data-ct="epoch">Эпохи</button></div>
+    <div data-pane="cat" id="ct-chart"><div class="pod" id="pod"></div><div class="list" id="l-catalog"></div></div>
+    <div data-pane="cat" id="ct-new" hidden><div class="grid big" id="g-new"></div>
+      <div class="pane" id="d-new" hidden><div class="bar"><button class="btn g back" data-back="new">← Назад</button><h3 id="dt-new"></h3></div><div class="list" id="l-new"></div></div></div>
+    <div data-pane="cat" id="ct-genres" hidden><div class="grid chips" id="g-genres"></div>
+      <div class="pane" id="d-genres" hidden><div class="bar"><button class="btn g back" data-back="genres">← Назад</button><h3 id="dt-genres"></h3></div><div class="list" id="l-genres"></div></div></div>
+    <div data-pane="cat" id="ct-moods" hidden><div class="grid chips" id="g-moods"></div>
+      <div class="pane" id="d-moods" hidden><div class="bar"><button class="btn g back" data-back="moods">← Назад</button><h3 id="dt-moods"></h3></div><div class="list" id="l-moods"></div></div></div>
+    <div data-pane="cat" id="ct-activity" hidden><div class="grid chips" id="g-activity"></div>
+      <div class="pane" id="d-activity" hidden><div class="bar"><button class="btn g back" data-back="activity">← Назад</button><h3 id="dt-activity"></h3></div><div class="list" id="l-activity"></div></div></div>
+    <div data-pane="cat" id="ct-epoch" hidden><div class="grid chips" id="g-epoch"></div>
+      <div class="pane" id="d-epoch" hidden><div class="bar"><button class="btn g back" data-back="epoch">← Назад</button><h3 id="dt-epoch"></h3></div><div class="list" id="l-epoch"></div></div></div>
+  </section>
+  <section id="v-coll" class="view"><div class="chero" id="chero"><div class="mosaic" id="mosaic"></div><div class="ct"><small>КОЛЛЕКЦИЯ</small><h1>Мне нравится</h1><p id="cc">Твои лайки</p><div class="cbtns"><button class="btn" id="c-play" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Слушать</button><button class="btn g" id="c-shuf" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Вперемешку</button></div></div></div>
+    <div class="tabs" data-grp="coll"><button class="tab on" data-ct="tracks">Треки</button><button class="tab" data-ct="lists">Плейлисты</button><button class="tab" data-ct="albums">Альбомы</button><button class="tab" data-ct="artists">Исполнители</button><button class="tab" data-ct="recent">Недавние</button><button class="tab" data-ct="files">Файлы</button></div>
+    <div data-pane="coll" id="ct-tracks"><div class="list" id="l-coll"></div></div>
+    <div data-pane="coll" id="ct-lists" hidden><div class="grid" id="g-coll"></div>
+      <div class="pane" id="d-coll" hidden><div class="bar"><button class="btn g back" data-back="coll">← Назад</button><h3 id="dt-coll"></h3></div><div class="list" id="l-coll2"></div></div></div>
+    <div data-pane="coll" id="ct-albums" hidden><div class="grid" id="g-albums"></div>
+      <div class="pane" id="d-albums" hidden><div class="bar"><button class="btn g back" data-back="albums">← Назад</button><h3 id="dt-albums"></h3></div><div class="list" id="l-albums"></div></div></div>
+    <div data-pane="coll" id="ct-artists" hidden><div class="grid round" id="g-artists"></div>
+      <div class="pane" id="d-artists" hidden><div class="bar"><button class="btn g back" data-back="artists">← Назад</button><h3 id="dt-artists"></h3></div><div class="list" id="l-artists"></div></div></div>
+    <div data-pane="coll" id="ct-recent" hidden><div class="list" id="l-recent"></div></div></section>
+  <section id="v-search" class="view">
+    <form id="sf"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="text" placeholder="Треки, исполнители, альбомы" autocomplete="off" spellcheck="false"><button type="button" id="qclr" hidden aria-label="Очистить">×</button><a class="btn g" href="#import" id="s-imp">Импорт</a></form>
+    <div id="s-empty">
+      <div id="s-hist" hidden><h3 class="sec">Недавние запросы <u id="s-histclr">очистить</u></h3><div class="pills" id="sugg"></div></div>
+      <h3 class="sec">Обзор: включи и слушай</h3><div class="grid chips" id="g-sbrowse"></div>
+    </div>
+    <div id="s-res" hidden><div id="s-top"></div><h3 class="sec" id="s-cnt">Треки</h3><div class="list" id="l-search"></div></div></section>
+  <section id="v-import" class="view"><h2 data-sub="Deezer · Spotify · список текстом">Импорт плейлиста</h2>
+    <div class="imp-card"><textarea id="imp-in" rows="3" placeholder="Вставь ссылку на плейлист или альбом Deezer / Spotify, либо список «Исполнитель - Название», по одной строке"></textarea>
+      <div class="srow"><button class="btn" id="imp-go" type="button">Найти в Яндекс Музыке</button><span class="muted" id="imp-st"></span></div>
+      <p class="muted imp-note">Переносятся только названия и исполнители: приложение ищет те же песни в Яндекс Музыке. Файлы с других сервисов не скачиваются. Нужен вход в аккаунт Яндекса.</p></div>
+    <div id="imp-res" hidden><div class="rhead"><div><h3 class="sec" id="imp-title"></h3><p class="muted" id="imp-sum"></p></div><div class="hbtns"><button class="btn" id="imp-play" type="button">Играть всё</button><button class="btn g" id="imp-save" type="button">Сохранить</button></div></div>
+      <div class="list" id="l-imp"></div><details id="imp-miss" hidden><summary>Не нашлось в Яндекс Музыке</summary><div id="imp-ml" class="muted"></div></details></div>
+    <div id="imp-saved" hidden><h3 class="sec">Сохранённые импорты</h3><div class="stl" id="imp-grid"></div></div></section>
+  <section id="v-files" class="view"><h2 data-sub="музыка с твоего компьютера">Файлы</h2>
+    <label class="drop" id="drop">Перетащи сюда mp3 / flac / m4a или <u>выбери файлы</u><input id="fi" type="file" accept="audio/*" multiple hidden></label>
+    <div class="list" id="l-files"></div></section>
+  <section id="v-settings" class="view">
+    <div class="sg">
+      <aside class="sside">
+        <h2>Настройки</h2>
+        <button class="sn on" data-sec="acc" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Аккаунт</button>
+        <button class="sn" data-sec="snd" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4h4l5 4V6L8 10zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg>Звук и таймер</button>
+        <button class="sn" data-sec="look" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.500" r="1"/><circle cx="15.5" cy="10" r="1"/><path d="M12 21c-1.5 0-2-1-2-2 0-2 3-1.5 3-4"/></svg>Оформление</button>
+        <button class="sn" data-sec="eq" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4v16M12 4v16M19 4v16"/><circle cx="5" cy="14" r="2" fill="#000"/><circle cx="12" cy="8" r="2" fill="#000"/><circle cx="19" cy="15" r="2" fill="#000"/></svg>Эквалайзер</button>
+        <button class="sn" data-sec="lyr" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h14"/></svg>Тексты песен</button>
+        <button class="sn" data-sec="int" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Discord</button>
+        <button class="sn" data-sec="key" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>Клавиши</button>
+        <button class="sn" data-sec="abt" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>О приложении</button>
+      </aside>
+      <div class="sbody">
+        <div class="sp" data-p="acc">
+          <h3 class="sh">Аккаунт Яндекса</h3>
+          <div class="acc"><div class="ava" id="ava">?</div><div><b id="accname">Не выполнен вход</b><span class="muted" id="login">Не выполнен вход.</span></div></div>
+          <div class="srow"><button class="btn" id="lgbtn" type="button">Войти через Яндекс</button><button class="btn g" id="lgout" type="button">Выйти</button></div>
+          <p class="muted" id="lgmsg"></p>
+          <details class="muted"><summary>Ввести токен вручную</summary><form id="tf" style="margin-top:8px"><input id="tok" type="password" placeholder="Токен или ссылка с access_token=…" autocomplete="off"><button class="btn" type="submit">Войти</button></form></details>
+          <p class="muted">Токен хранится только в зашифрованном виде (Windows DPAPI): его нельзя прочитать с другого компьютера или из другой учётной записи.</p>
+        </div>
+        <div class="sp" data-p="snd" hidden>
+          <h3 class="sh">Звук и таймер</h3>
+          <div class="sc"><label>Громкость <b id="volv">100</b>%</label><input id="vols" type="range" min="0" max="100" value="100"></div>
+          <div class="sc"><label>Скорость воспроизведения</label><div class="pills" id="spd"></div></div>
+          <div class="sc"><label>Таймер сна</label><div class="pills"><button class="pill" data-sl="15" type="button">15 мин</button><button class="pill" data-sl="30" type="button">30 мин</button><button class="pill" data-sl="45" type="button">45 мин</button><button class="pill" data-sl="60" type="button">1 час</button><button class="pill" data-sl="0" type="button">Выкл</button></div><p class="muted" id="slmsg"></p></div>
+        </div>
+        <div class="sp" data-p="look" hidden>
+          <h3 class="sh">Оформление</h3>
+          <div class="otabs" id="otabs"><button class="ot on" data-o="st" type="button">Стили</button><button class="ot" data-o="fn" type="button">Шрифт</button><button class="ot" data-o="fx" type="button">Эффекты</button><button class="ot" data-o="cl" type="button">Цвета</button></div>
+          <div class="op" data-o="st"><div class="stl" id="presets"></div></div>
+          <div class="op" data-o="fn" hidden id="op-fn"></div>
+          <div class="op" data-o="fx" hidden id="op-fx"></div>
+          <div class="op" data-o="cl" hidden><div class="sc"><label>Акцентный цвет</label><div id="accents"></div></div><div id="op-cl"></div></div>
+          <div class="sc tog sidetog"><label>Боковая стеклянная панель<span class="muted">Быстрая навигация слева на всех экранах</span></label><button class="sw2" id="t-side" type="button" role="switch" aria-checked="false"><i></i></button></div>
+          <button id="t-dyn" type="button" hidden></button>
+        </div>
+        <div class="sp" data-p="eq" hidden>
+          <h3 class="sh">Эквалайзер</h3>
+          <div class="sc tog"><label>Включить эквалайзер<span class="muted">10 полос. При включении звук идёт через встроенный прокси приложения</span></label><button class="sw2" id="eq-on" type="button" role="switch" aria-checked="false"><i></i></button></div>
+          <div id="eq-wrap"><div class="eqbands" id="eq-bands"></div>
+          <div class="sc"><label>Пресеты</label><div class="pills" id="eq-pre"></div></div>
+          <div class="srow"><button class="btn g" id="eq-reset" type="button">Сбросить</button></div></div>
+        </div>
+        <div class="sp" data-p="lyr" hidden>
+          <h3 class="sh">Тексты песен</h3>
+          <div class="sc"><label>Размер текста <b id="szv">100</b>%</label><input id="szs" type="range" min="60" max="140" step="5" value="100"></div>
+          <div class="sc"><label>Сдвиг по времени <b id="ofv">0</b> мс<span class="muted">Если строки приходят раньше или позже голоса</span></label><input id="ofs" type="range" min="-2000" max="2000" step="50" value="0"></div>
+          <div class="sc tog"><label>Запасной источник LRCLIB<span class="muted">Если у Яндекса нет текста</span></label><button class="sw2" id="t-lrc" type="button" role="switch" aria-checked="false"><i></i></button></div>
+        </div>
+        <div class="sp" data-p="int" hidden>
+          <h3 class="sh">Discord</h3>
+          <div class="sc tog"><label>Показывать трек в Discord<span class="muted">Нужен Discord, запущенный на этом компьютере</span></label><button class="sw2" id="t-dc" type="button" role="switch" aria-checked="false"><i></i></button></div>
+          <div class="sc"><label>Application ID (необязательно)</label><input id="dcid" type="text" placeholder="необязательно" inputmode="numeric" autocomplete="off"><p class="muted">Оставь пустым, чтобы использовался встроенный. Свой ID нужен, только если хочешь другое название в статусе.</p></div>
+        </div>
+        <div class="sp" data-p="key" hidden>
+          <h3 class="sh">Горячие клавиши</h3>
+          <div class="keys"><div><kbd>Пробел</kbd><span>пауза / играть</span></div><div><kbd>←</kbd><kbd>→</kbd><span>перемотка на 10 секунд</span></div><div><kbd>F8</kbd><span>большой плеер с текстом</span></div><div><kbd>F9</kbd><span>настройки оформления</span></div><div><kbd>L</kbd><span>лайк (в большом плеере)</span></div><div><kbd>M</kbd><span>выключить звук (в большом плеере)</span></div></div>
+        </div>
+        <div class="sp" data-p="abt" hidden>
+          <h3 class="sh">О приложении</h3>
+          <p class="muted">Nocturne. Неофициальный клиент: использует открытый интерфейс Яндекс Музыки и не связан с компанией Яндекс.</p>
+          <p class="muted" id="upd-line">Версия: …</p>
+          <div class="srow"><button class="btn" id="upd-check" type="button">Проверить обновления</button></div>
+          <h3 class="sh">Версии и список изменений</h3>
+          <div id="rel-list" class="rel-list"><p class="muted">Загрузка…</p></div>
+          <div class="srow"><button class="btn g" id="clrhist" type="button">Очистить историю прослушивания</button><button class="btn g" id="dg" type="button">Обновить журнал</button></div>
+          <pre id="log"></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="empty" hidden></div>
+<div class="ft" id="ft"><span>Пробел <i>пауза</i></span><span><kbd>F9</kbd>оформление</span><span><kbd>F8</kbd>плеер</span><span><kbd>Esc</kbd>закрыть</span></div>
+<audio id="au" preload="auto"></audio>
+<div id="dock" hidden>
+  <div class="dk-l"><div class="dk-img" id="dk-img"></div><div class="dk-t"><b id="dk-title"></b><span id="dk-art"></span></div><button class="dk-i" id="dk-like" type="button" title="Нравится"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.6-9.2C.9 8 2.9 4.7 6.200 4.7c2 0 3.2 1 3.800 2 .6-1 1.8-2 3.800-2 3.3 0 5.3 3.3 3.800 6.600C19.5 15.9 12 20.5 12 20.5z"/></svg></button></div>
+  <div class="dk-c"><div class="dk-b"><button class="dk-i" id="dk-prev" type="button" title="Назад"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M6 5h2v14H6zM20 5.5v13a.8.8 0 0 1-1.3.6L9.5 12.600a.8.8 0 0 1 0-1.200L18.7 4.9A.8.8 0 0 1 20 5.5z"/></svg></button><button class="dk-pp" id="dk-pp" type="button" title="Пауза / играть"></button><button class="dk-i" id="dk-next" type="button" title="Дальше"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M16 5h2v14h-2zM4 5.5v13a.8.8 0 0 0 1.3.6l9.2-6.5a.8.8 0 0 0 0-1.200L5.3 4.9A.8.8 0 0 0 4 5.5z"/></svg></button></div>
+    <div class="dk-p"><span id="dk-cur">0:00</span><div class="dk-bar" id="dk-bar"><i id="dk-fill"></i></div><span id="dk-dur">0:00</span></div></div>
+  <div class="dk-r"><button class="dk-i" id="dk-full" type="button" title="Большой плеер с текстом (F8)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h10M4 12h16M4 16h12"/></svg></button><input id="dk-vol" type="range" min="0" max="100" value="100" title="Громкость"></div>
+</div>
+<script src="theme-menu.js"></script>
+<script src="player-mode.js"></script>
+<script src="app.js"></script>
+</body></html>

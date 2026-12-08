@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Nocturne — плеер для Яндекс Музыки</title>
+<meta name="description" content="Nocturne — тёмный плеер для Яндекс Музыки для Windows: тексты песен, эквалайзер, Discord-статус, автообновление.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07060b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ff7eb3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#07060b;--plum:#140f1f;--line:#2a2140;--mist:#ece6f5;--dim:#a79bbd;--moon:#ff7eb3;--lilac:#b9a4ff}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(900px 600px at 78% -5%,#2c1c46 0,transparent 70%),var(--night);color:var(--mist);font:400 17px/1.65 Manrope,system-ui,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--lilac);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+nav b{font:700 20px Fraunces,Georgia,serif;letter-spacing:.01em}
+nav div{display:flex;gap:26px;font-size:15px;color:var(--dim)}
+nav a{text-decoration:none}nav a:hover{color:var(--mist)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:56px 0 96px}
+h1{font:700 clamp(46px,7.4vw,92px)/.98 Fraunces,Georgia,serif;letter-spacing:-.02em}
+.lead{margin:26px 0 34px;max-width:30em;font-size:19px;color:var(--dim)}
+.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{display:inline-block;padding:15px 28px;border-radius:999px;background:var(--moon);color:#2a0f1d;font-weight:700;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 34px -8px var(--moon)}
+.ghost{padding:15px 6px;color:var(--dim);text-decoration:none;border-bottom:1px solid var(--line)}
+.ghost:hover{color:var(--mist)}
+.small{margin-top:18px;font-size:14px;color:var(--dim)}
+.moon{position:relative;aspect-ratio:1;max-width:420px;justify-self:center;width:100%}
+.moon svg{width:100%;height:100%;overflow:visible}
+.bar{transform-box:fill-box;transform-origin:bottom;animation:eq 2.4s ease-in-out infinite}
+.bar:nth-child(2){animation-delay:-.8s}.bar:nth-child(3){animation-delay:-1.5s}
+@keyframes eq{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1.12)}}
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2{font:700 clamp(30px,4vw,44px)/1.1 Fraunces,Georgia,serif;margin-bottom:40px;letter-spacing:-.01em}
+.feat{display:grid;grid-template-columns:1fr 1fr;column-gap:64px}
+.feat div{padding:22px 0;border-bottom:1px solid var(--line)}
+.feat h3{font:700 18px Manrope,sans-serif;margin-bottom:4px}
+.feat p{color:var(--dim);font-size:16px}
+.steps{list-style:none;padding:0;counter-reset:s;display:grid;gap:22px;max-width:640px}
+.steps li{counter-increment:s;padding-left:58px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:38px;height:38px;border-radius:50%;border:1px solid var(--lilac);display:grid;place-items:center;font:700 16px Fraunces,serif;color:var(--lilac)}
+.steps b{display:block}.steps span{color:var(--dim);font-size:16px}
+.note{margin-top:34px;max-width:640px;padding:18px 22px;border-left:3px solid var(--moon);background:var(--plum);border-radius:0 12px 12px 0;color:var(--dim);font-size:15.5px}
+footer{padding:40px 0 56px;border-top:1px solid var(--line);color:var(--dim);font-size:14px;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer a{text-decoration:none;border-bottom:1px solid var(--line)}
+@media(max-width:780px){.hero{grid-template-columns:1fr;padding-top:24px}.moon{max-width:260px;order:-1;justify-self:start}.feat{grid-template-columns:1fr}nav div{gap:16px}}
+@media(prefers-reduced-motion:reduce){.bar{animation:none}html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><b>Nocturne</b><div><a href="#features">Возможности</a><a href="#install">Установка</a><a href="https://github.com/MolodoyFame1/nocturne">GitHub</a></div></nav>
+
+<header class="hero">
+<div>
+<h1>Яндекс Музыка. Тёмная версия.</h1>
+<p class="lead">Отдельное окно для Windows с текстами песен, эквалайзером и Discord-статусом. Без браузера и лишних вкладок.</p>
+<div class="cta"><a class="btn" href="https://github.com/MolodoyFame1/nocturne/releases/latest">Скачать для Windows</a><a class="ghost" href="https://github.com/MolodoyFame1/nocturne">Исходный код</a></div>
+<p class="small">Бесплатно. Нужен аккаунт Яндекса. Windows 10 и новее, 64 бита.</p>
+</div>
+<div class="moon" aria-hidden="true">
+<svg viewBox="0 0 512 512"><defs>
+<radialGradient id="g" cx="30%" cy="22%" r="95%"><stop offset="0" stop-color="#3a2552"/><stop offset=".55" stop-color="#140f1f"/><stop offset="1" stop-color="#07060b"/></radialGradient>
+<linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#ffd1e6"/><stop offset="1" stop-color="#ff7eb3"/></linearGradient>
+<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9a4ff"/></linearGradient>
+<mask id="c"><rect width="512" height="512" fill="#fff"/><circle cx="318" cy="222" r="128" fill="#000"/></mask>
+<filter id="f" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter></defs>
+<rect width="512" height="512" rx="116" fill="url(#g)"/>
+<rect x="3" y="3" width="506" height="506" rx="113" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="3"/>
+<circle cx="236" cy="262" r="150" fill="#ff7eb3" opacity=".35" mask="url(#c)" filter="url(#f)"/>
+<circle cx="236" cy="262" r="150" fill="url(#m)" mask="url(#c)"/>
+<g fill="url(#b)"><rect class="bar" x="318" y="270" width="26" height="86" rx="13"/><rect class="bar" x="358" y="226" width="26" height="130" rx="13"/><rect class="bar" x="398" y="252" width="26" height="104" rx="13"/></g></svg>
+</div>
+</header>
+
+<section id="features">
+<h2>Всё для вечернего прослушивания</h2>
+<div class="feat">
+<div><h3>Вся музыка из Яндекса</h3><p>«Моя волна», чарты, новинки, жанры, настроение, профили артистов, коллекция и поиск.</p></div>
+<div><h3>Вход одним окном</h3><p>Токен хранится только в зашифрованном виде, через Windows DPAPI.</p></div>
+<div><h3>Тексты песен</h3><p>Строгий подбор: если текст не подходит к треку, приложение его не покажет.</p></div>
+<div><h3>Эквалайзер на 10 полос</h3><p>Включается в настройках. Звук идёт через встроенный прокси приложения.</p></div>
+<div><h3>Статус в Discord</h3><p>Друзья видят трек, исполнителя, обложку и время. Настраивать ничего не нужно.</p></div>
+<div><h3>Импорт плейлистов</h3><p>Из Deezer, Spotify или обычного списка текстом.</p></div>
+<div><h3>Таймер сна</h3><p>Музыка выключится сама, когда вы уснёте.</p></div>
+<div><h3>Автообновление</h3><p>Новые версии скачиваются сами. В настройках можно посмотреть список изменений и вернуться к старой версии.</p></div>
+</div>
+</section>
+
+<section id="install">
+<h2>Установка за минуту</h2>
+<ol class="steps">
+<li><b>Скачайте установщик</b><span>На странице <a href="https://github.com/MolodoyFame1/nocturne/releases/latest">Releases</a> возьмите файл Nocturne-Setup с расширением .exe.</span></li>
+<li><b>Запустите его</b><span>Выберите папку установки и создайте ярлыки.</span></li>
+<li><b>Войдите в Яндекс</b><span>Откроется окно входа. Дальше приложение обновляется само.</span></li>
+</ol>
+<p class="note">Установщик не подписан, поэтому Windows SmartScreen может показать предупреждение. Нажмите «Подробнее», затем «Выполнить в любом случае».</p>
+</section>
+
+<footer>
+<span>Nocturne — неофициальный плеер. Не связан с Яндексом.</span>
+<span><a href="https://github.com/MolodoyFame1/nocturne">Исходный код</a>&nbsp;&nbsp;<a href="https://github.com/MolodoyFame1/nocturne/issues">Сообщить об ошибке</a></span>
+</footer>
+</div>
+</body>
+</html>
